@@ -18,6 +18,7 @@ While the above code may make it seem like you can just treat an `[OrderedDictio
 - `ContainsKeys()` is now named `Contains()`.
 
 #Applicability
+
 This case-sensitivity, coupled with PowerShell's case-insensitive `[hashtable]` objects, the user cannot simply go into the $IniData `[OrderedDictionary]` to dot-navigate into the correct key/value pair. Specifically, `$value = $IniData.$sectionName.$keyName` would not work if the user miss-cased any either the `$sectionName` and/or `$keyName` values.
 
 
