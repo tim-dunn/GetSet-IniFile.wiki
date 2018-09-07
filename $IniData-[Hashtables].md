@@ -17,9 +17,7 @@ While the above code may make it seem like you can just treat an `[OrderedDictio
 
 - `ContainsKeys()` is now named `Contains()`.
 
-#Applicability
-
-This case-sensitivity, coupled with PowerShell's case-insensitive `[hashtable]` objects, the user cannot simply go into the $IniData `[OrderedDictionary]` to dot-navigate into the correct key/value pair. Specifically, `$value = $IniData.$sectionName.$keyName` would not work if the user miss-cased any either the `$sectionName` and/or `$keyName` values.
+This case-sensitivity, coupled with PowerShell's case-insensitive `[hashtable]` objects, means the user cannot simply go into the $IniData `[OrderedDictionary]` to dot-navigate into the correct key/value pair. Specifically, `$value = $IniData.$sectionName.$keyName` would not work if the user miss-cased any either the `$sectionName` and/or `$keyName` values.
 
 
 This, and the different ways to store comment and `[string]` data (i.e. text that was not a comment, yet was not a key=value assignment) resulted in the code being quite large. The comment-based help text uses `[Hashtable]` to describe the data structure simply because `[System.Collections.Specialized.OrderedDictionary]` is too long.
